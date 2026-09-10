@@ -57,6 +57,7 @@ dist/
 outputs/
 results/
 runs/
+evaluation/results/
 
 # =========================
 # Temporary files
@@ -76,3 +77,36 @@ runs/
 .pytest_cache/
 .coverage
 htmlcov/
+
+*.pt
+
+# =========================
+# Datasets and large media
+# =========================
+data/raw/
+data/processed/
+datasets/
+
+# Images / videos
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.avi
+*.mov
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# =========================
+# Evaluation generated files
+# =========================
+evaluation/*.jpg
+evaluation/*.png
+evaluation/*.mat
+evaluation/**/*.jpg
+evaluation/**/*.png
+evaluation/**/*.mat
+evaluation/**/*.pyc

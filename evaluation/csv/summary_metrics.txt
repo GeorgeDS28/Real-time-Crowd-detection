@@ -1,0 +1,24 @@
+SYSTEM EVALUATION SUMMARY
+
+Total Images: 316
+Valid Segmentations: 274
+Invalid Segmentations: 42
+Segmentation Success Rate (%): 86.71
+Average Person Count: 28.89
+Average USI: 0.7259
+Average ORS: 0.2741
+Average Occupied Ratio: 0.2741
+Average Inference Time (ms): 503.03
+Average FPS: 2.03
+Maximum Person Count: 43
+Minimum Person Count: 14
+Maximum ORS: 1.0
+Minimum ORS: 0.0
+
+Crowd Level Distribution
+crowd_level
+Safe        116
+Moderate    106
+Crowded      33
+Critical     19
+Name: count, dtype: int64

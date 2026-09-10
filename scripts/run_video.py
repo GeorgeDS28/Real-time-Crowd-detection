@@ -25,14 +25,16 @@ sys.path.append(str(PROJECT_ROOT))
 
 
 from src.detection.person_detector import PersonDetector
+from src.detection.posture_classifier import PostureClassifier
 from src.fusion.crowd_analyzer import CrowdAnalyzer
 from src.segmentation.usable_space_detector import UsableSpaceDetector
 
 
 VIDEO_PATH = Path("data/samples/crowd3.mp4")
 MASK_PATH = Path("data/samples/crowd3_usable_mask.png")
-MODEL_NAME = "yolo11n.pt"
-WINDOW_NAME = "Crowd Analysis"
+MODEL_NAME = "yolo26n.pt"
+SPACE_WEIGHTS = Path("models/usable_space_v1.pt")
+WINDOW_NAME = "CrowdSpaceNet Real-Time Analysis"
 MAX_DISPLAY_WIDTH = 1280
 MAX_DISPLAY_HEIGHT = 720
 CONFIDENCE_THRESHOLD = 0.20
@@ -119,10 +121,16 @@ def parse_args():
         help="Optional path to save the automatically estimated usable-space mask.",
     )
     parser.add_argument(
-        "--auto-mask-tolerance",
-        type=int,
-        default=AUTO_MASK_COLOR_TOLERANCE,
-        help="Color tolerance for automatic floor detection. Higher selects more area.",
+        "--space-model",
+        choices=["custom", "manual", "auto", "segformer"],
+        default="custom",
+        help="Usable-space estimation method. Default is our custom SpaceSegmenterNet V1.",
+    )
+    parser.add_argument(
+        "--space-weights",
+        type=Path,
+        default=SPACE_WEIGHTS,
+        help="Weights file for custom space segmenter model.",
     )
     return parser.parse_args()
 
@@ -221,11 +229,11 @@ def to_area(value_ratio, total_area_sqm):
 
 def draw_info_panel(frame, lines, level_color):
     frame_height, frame_width = frame.shape[:2]
-    panel_width = 430
-    panel_height = 158
+    panel_width = 460
+    panel_height = 210
     margin = 18
     line_height = 21
-    font_scale = 0.48
+    font_scale = 0.46
     thickness = 1
     x1 = max(margin, frame_width - panel_width - margin)
     y1 = max(margin, frame_height - panel_height - margin)
@@ -276,18 +284,28 @@ def main():
 
 
     detector = PersonDetector(
-    model_path=args.model,
-    confidence=args.conf,
-    iou=args.iou,
-    imgsz=args.imgsz,
+        model_path=args.model,
+        confidence=args.conf,
+        iou=args.iou,
+        imgsz=args.imgsz,
     )
 
     analyzer = CrowdAnalyzer()
+    posture_classifier = PostureClassifier()
 
-    usable_space_detector = UsableSpaceDetector()
+    usable_space_detector = None
+    usable_mask_source = "Unknown"
 
-
-
+    if args.space_model == "custom":
+        usable_space_detector = UsableSpaceDetector(model_type="custom", weights_path=args.space_weights)
+        usable_mask_source = "SpaceSegmenterNet-V1 (Custom)"
+    elif args.space_model == "segformer":
+        usable_space_detector = UsableSpaceDetector(model_type="segformer")
+        usable_mask_source = "SegFormer-B0 Baseline"
+    elif args.space_model == "auto":
+        usable_mask_source = "Color Auto-Mask"
+    elif args.space_model == "manual":
+        usable_mask_source = "Manual Mask"
 
     cap = cv2.VideoCapture(str(args.video))
     if not cap.isOpened():
@@ -295,7 +313,6 @@ def main():
 
     cv2.namedWindow(WINDOW_NAME, cv2.WINDOW_NORMAL)
     usable_mask = None
-    usable_mask_source = None
     frame_index = 0
     last_results = None
 
@@ -305,24 +322,21 @@ def main():
             break
 
         if usable_mask is None:
+            if usable_space_detector is not None:
                 usable_mask = usable_space_detector.detect(frame)
-                usable_mask_source = "SegFormer"
+            elif args.space_model == "auto":
+                usable_mask = build_auto_usable_mask(frame, args.auto_mask_tolerance)
+            else:
+                usable_mask, usable_mask_source = load_usable_mask(frame, args.mask, False, 28, None)
 
         should_process_frame = frame_index % frame_step == 0 or last_results is None
         if should_process_frame:
-            #Section-B where detection is performed 
             last_results = detector.detect(frame)
 
         results = last_results
-        people_count = len(results.boxes)
-        #Section C
-        
-        
+        people_count = len(results.boxes) if results.boxes is not None else 0
+
         people_mask, people_mask_source = detector.build_people_mask(results, frame.shape)
-        
-        
-        
-        
         usable_mask = align_mask_to_frame(usable_mask, frame.shape)
         people_mask = align_mask_to_frame(people_mask, frame.shape)
 
@@ -330,59 +344,40 @@ def main():
             raise RuntimeError(
                 "Mask shape mismatch after resizing: "
                 f"usable_mask={usable_mask.shape}, people_mask={people_mask.shape}, "
-                f"frame={frame.shape}. Recreate the usable mask from this exact video."
+                f"frame={frame.shape}."
             )
-        
 
+        # Posture analysis
+        boxes_xyxy = results.boxes.xyxy.cpu().numpy() if (results.boxes is not None and len(results.boxes) > 0) else []
+        posture_summary = posture_classifier.analyze(boxes_xyxy, frame.shape)
 
-        #Section-D
+        # Fusion analysis with dynamic USI and optical flow
         analysis = analyzer.analyze(
-         usable_mask,
-          people_mask,
-       )
-           
-
-        level, color = get_crowd_level(
-            analysis["occupied_ratio"]
+            usable_mask,
+            people_mask,
+            frame_bgr=frame,
+            posture_summary=posture_summary,
         )
 
-        annotated = results.plot()
+        level = analysis["level"]
+        color = analysis["color"]
 
+        annotated = results.plot()
         annotated = apply_free_space_overlay(
             annotated,
             analysis["free_mask"],
         )
 
         lines = (
-            ("Count", str(people_count), (255, 255, 255)),
-            ("Total space", to_area(1.0, args.area_sqm), (255, 255, 255)),
-            (
-                "Obstacle space",
-                to_area(analysis["obstacle_ratio"], args.area_sqm),
-                (220, 220, 220),
-            ),
-            (
-                "Person occupied",
-                to_area(
-                    analysis["occupied_pixels"] / analysis["usable_pixels"],
-                    args.area_sqm,
-                ),
-                (180, 220, 255),
-            ),
-            (
-                "Free space",
-                to_area(
-                    analysis["free_ratio"],
-                    args.area_sqm,
-                ),
-                (180, 255, 180),
-            ),
-            ("Crowd", level, color),
-            (
-                "Masks",
-                f"space={usable_mask_source}, people={people_mask_source}",
-                (220, 220, 220),
-            ),
+            ("People Count", f"{people_count} (Eff: {posture_summary['weighted_count']})", (255, 255, 255)),
+            ("Postures", f"Std:{posture_summary['standing_count']} Sit:{posture_summary['sitting_count']} Part:{posture_summary['partial_count']}", (220, 240, 255)),
+            ("Usable Space Index (USI)", f"{analysis['usi']*100:.1f}% Free", (180, 255, 180)),
+            ("Occupied Space", to_percent(analysis["occupied_ratio"]), (180, 220, 255)),
+            ("Obstacle Space", to_percent(analysis["obstacle_ratio"]), (200, 200, 200)),
+            ("Risk Level", f"{level} (Score: {analysis['risk_score']})", color),
+            ("Motion Flow", f"Speed: {analysis['motion']['mean_speed']:.1f} px/f, Accel: {analysis['motion']['acceleration']:.1f}", (220, 220, 220)),
+            ("Space Model", usable_mask_source, (200, 200, 200)),
+            ("Alert", analysis["alert_msg"][:42], color),
         )
 
         draw_info_panel(annotated, lines, color)

@@ -106,7 +106,7 @@ scripts/run_video.py
 
 This script does the following:
 
-- Loads YOLO using `yolo11n.pt`
+- Loads YOLO using `yolo26n.pt`
 - Reads video from `data/samples/classroom.mp4`
 - Reads usable-space mask from `data/samples/usable_mask.png`
 - Detects people using YOLO class `0`
@@ -358,7 +358,7 @@ Phase 1 MVP is working.
 Current completed items:
 
 - Dependencies installed
-- YOLO model downloaded/available as `yolo11n.pt`
+- YOLO model downloaded/available as `yolo26n.pt`
 - Real-time video pipeline created in `scripts/run_video.py`
 - Usable-space mask created as `data/samples/usable_mask.png`
 - Mask overlay created as `data/samples/usable_mask_overlay.png`

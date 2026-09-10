@@ -42,7 +42,7 @@ This is your first step toward a **modular architecture**.
 Suppose tomorrow you decide to replace
 
 ```
-YOLO11
+YOLO26
 ```
 
 with

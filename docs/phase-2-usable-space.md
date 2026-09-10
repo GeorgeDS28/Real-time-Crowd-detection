@@ -100,7 +100,7 @@ Replace bounding-box person areas with actual segmentation masks.
 Possible approach:
 
 ```text
-Use YOLO segmentation model, such as yolo11n-seg.pt, to get person masks.
+Use YOLO segmentation model, such as yolo26n-seg.pt, to get person masks.
 ```
 
 This would make:
@@ -122,13 +122,13 @@ scripts/run_video.py
 The pipeline now uses:
 
 ```text
-yolo11n-seg.pt
+yolo26n-seg.pt
 ```
 
 instead of:
 
 ```text
-yolo11n.pt
+yolo26n.pt
 ```
 
 This allows YOLO to return person-shaped segmentation masks.
@@ -175,13 +175,13 @@ Meaning:
 On the first run, Ultralytics may need to download:
 
 ```text
-yolo11n-seg.pt
+yolo26n-seg.pt
 ```
 
 If the download fails because of internet access, manually download the model or temporarily switch `MODEL_NAME` in `scripts/run_video.py` back to:
 
 ```text
-yolo11n.pt
+yolo26n.pt
 ```
 
 ### Result
