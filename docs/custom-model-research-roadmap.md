@@ -1,12 +1,4 @@
-Here is your complete, **strictly sequential, phase-by-phase roadmap**. 
 
-Every phase has:
-1. A single **Final Aim**.
-2. Concrete **Step-by-step actions**.
-3. Clear **Completion Criteria** (how we know it is 100% finished).
-4. **Strict Execution Rule**: We finish each phase **100% to completion** before touching the next phase. No overlapping or partial progress.
-
----
 
 # 📋 CrowdSpaceNet: Sequential Master Roadmap
 
@@ -29,7 +21,7 @@ Every phase has:
   * **Step 1.4**: Run [`scripts/prepare_dataset.py`](file:///c:/Users/georg/OneDrive/Documents/Real-Time%20Crowd%20detection/real-time-usable-space-crowd-detection/scripts/prepare_dataset.py) to generate the unified [`data/processed/dataset_manifest.csv`](file:///c:/Users/georg/OneDrive/Documents/Real-Time%20Crowd%20detection/real-time-usable-space-crowd-detection/data/processed/dataset_manifest.csv).
   * **Step 1.5**: Verify data integrity (confirm zero missing labels, zero broken image paths).
 * **Completion Criteria**: Manifest contains exactly 2,268 verified, paired rows with zero broken paths.
-* **Current Status**: **100% COMPLETED** ✅
+* **Current Status**: **100% COMPLETED** 
 
 ---
 
@@ -42,7 +34,7 @@ Every phase has:
   * **Step 2.4**: Train for 10 epochs on ground truth and save checkpoint weights to [`models/usable_space_v1.pt`](file:///c:/Users/georg/OneDrive/Documents/Real-Time%20Crowd%20detection/real-time-usable-space-crowd-detection/models/usable_space_v1.pt).
   * **Step 2.5**: Run automated benchmark ([`evaluation/evaluate_space_models.py`](file:///c:/Users/georg/OneDrive/Documents/Real-Time%20Crowd%20detection/real-time-usable-space-crowd-detection/evaluation/evaluate_space_models.py)) comparing `SpaceSegmenterNet V1` vs. `SegFormer-B0 Baseline` on the held-out test set.
 * **Completion Criteria**: Custom model trained and verified with >95% IoU and >15 FPS on CPU.
-* **Current Status**: **100% COMPLETED** ✅ (Achieved **97.05% IoU**, **98.49% Dice**, **19.3 FPS** vs. SegFormer's 1.3 FPS).
+* **Current Status**: **100% COMPLETED**  (Achieved **97.05% IoU**, **98.49% Dice**, **19.3 FPS** vs. SegFormer's 1.3 FPS).
 
 ---
 
@@ -59,7 +51,7 @@ Every phase has:
   * **Step 3.5**: Save best weights to `models/crowd_detector_v1.pt` and re-evaluate on the 400 test images.
   * **Step 3.6**: Generate comparative benchmark table: **Generic YOLO26 Baseline vs. Custom Detector V1**.
 * **Completion Criteria**: Custom model weights saved, and benchmark table shows measurable reduction in counting MAE/RMSE and higher CCTV detection precision.
-* **Current Status**: ⏳ **NEXT IN QUEUE (Ready to start now)**
+* **Current Status**:  **NEXT IN QUEUE (Ready to start now)**
 
 ---
 
@@ -72,7 +64,7 @@ Every phase has:
   * **Step 4.3**: Create standalone validation test evaluating posture accuracy on Classroom images (seated students) vs. Mall frames (standing shoppers).
   * **Step 4.4**: Document posture classification accuracy and confusion matrix.
 * **Completion Criteria**: Posture classification validated with test script outputting accurate breakdowns across seated and standing test scenes.
-* **Current Status**: ⏳ **Pending Phase 3 completion**
+* **Current Status**:  **Pending Phase 3 completion**
 
 ---
 
@@ -88,7 +80,7 @@ Every phase has:
     * Directional turbulence (angular standard deviation)
   * **Step 5.4**: Measure and optimize runtime latency to guarantee motion analysis runs in $< 8\text{ ms}$ on CPU.
 * **Completion Criteria**: Optical flow outputs stable velocity and acceleration metrics on sample video streams without dropping pipeline frame rate.
-* **Current Status**: ⏳ **Pending Phase 4 completion**
+* **Current Status**:  **Pending Phase 4 completion**
 
 ---
 
@@ -106,7 +98,7 @@ Every phase has:
   * **Step 6.4**: Implement dynamic explainable alert generation (e.g., *"Warning: Walkable area restricted to 31% with elevated movement surge"*).
   * **Step 6.5**: Create a unit test validating all risk states across empty, normal, dense, and bottleneck scenarios.
 * **Completion Criteria**: Automated test passes verifying all 4 risk tiers and alert strings match expected physical crowd scenarios.
-* **Current Status**: ⏳ **Pending Phase 5 completion**
+* **Current Status**:  **Pending Phase 5 completion**
 
 ---
 
@@ -124,7 +116,7 @@ Every phase has:
     * CCTV RTSP IP stream (`--video rtsp://...`)
   * **Step 7.4**: Verify smooth real-time execution (>15 FPS) on laptop CPU.
 * **Completion Criteria**: The system launches with a single terminal command on any video/camera source and displays the complete real-time dashboard smoothly.
-* **Current Status**: ⏳ **Pending Phase 6 completion**
+* **Current Status**:  **Pending Phase 6 completion**
 
 ---
 
@@ -141,7 +133,7 @@ Every phase has:
   * **Step 8.4**: Save visual figures (overlay screenshots, qualitative comparisons, confusion matrices).
   * **Step 8.5**: Assemble the final project report draft highlighting novelties and real-world applicability.
 * **Completion Criteria**: Complete, publication-grade evaluation tables and written documentation ready for submission.
-* **Current Status**: ⏳ **Pending Phase 7 completion**
+* **Current Status**:  **Pending Phase 7 completion**
 
 ---
 
@@ -150,4 +142,3 @@ Every phase has:
 * **Phase 2**: **100% DONE** (`SpaceSegmenterNet` trained, 97.05% IoU, 19.3 FPS).
 * **Current Action**: We start **Phase 3 (Step 3.1 & 3.2)**: Set up `configs/mall_crowd.yaml` and evaluate the baseline detector on the 400 Mall test frames.
 
-Whenever you are ready, say the word and we will begin **Phase 3, Step 3.1**!
