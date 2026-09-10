@@ -1,6 +1,6 @@
 
 
-# 📋 CrowdSpaceNet: Sequential Master Roadmap
+#  CrowdSpaceNet: Sequential Master Roadmap
 
 ```text
 [Phase 1: Datasets] ➔ [Phase 2: Space Segmenter] ➔ [Phase 3: Custom Detector]
