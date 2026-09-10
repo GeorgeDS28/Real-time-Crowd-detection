@@ -1,14 +1,6 @@
-Here is your complete, **strictly sequential, phase-by-phase roadmap**. 
 
-Every phase has:
-1. A single **Final Aim**.
-2. Concrete **Step-by-step actions**.
-3. Clear **Completion Criteria** (how we know it is 100% finished).
-4. **Strict Execution Rule**: We finish each phase **100% to completion** before touching the next phase. No overlapping or partial progress.
 
----
-
-# 📋 CrowdSpaceNet: Sequential Master Roadmap
+#  CrowdSpaceNet: Sequential Master Roadmap
 
 ```text
 [Phase 1: Datasets] ➔ [Phase 2: Space Segmenter] ➔ [Phase 3: Custom Detector]
