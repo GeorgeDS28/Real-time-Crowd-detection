@@ -51,7 +51,7 @@
   * **Step 3.5**: Save best weights to `models/crowd_detector_v1.pt` and re-evaluate on the 400 test images.
   * **Step 3.6**: Generate comparative benchmark table: **Generic YOLO26 Baseline vs. Custom Detector V1**.
 * **Completion Criteria**: Custom model weights saved, and benchmark table shows measurable reduction in counting MAE/RMSE and higher CCTV detection precision.
-* **Current Status**: ⏳ **NEXT IN QUEUE (Ready to start now)**
+* **Current Status**:  **NEXT IN QUEUE (Ready to start now)**
 
 ---
 
@@ -98,7 +98,7 @@
   * **Step 6.4**: Implement dynamic explainable alert generation (e.g., *"Warning: Walkable area restricted to 31% with elevated movement surge"*).
   * **Step 6.5**: Create a unit test validating all risk states across empty, normal, dense, and bottleneck scenarios.
 * **Completion Criteria**: Automated test passes verifying all 4 risk tiers and alert strings match expected physical crowd scenarios.
-* **Current Status**: ⏳ **Pending Phase 5 completion**
+* **Current Status**:  **Pending Phase 5 completion**
 
 ---
 
