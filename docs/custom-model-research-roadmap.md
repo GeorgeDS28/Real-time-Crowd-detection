@@ -21,7 +21,7 @@
   * **Step 1.4**: Run [`scripts/prepare_dataset.py`](file:///c:/Users/georg/OneDrive/Documents/Real-Time%20Crowd%20detection/real-time-usable-space-crowd-detection/scripts/prepare_dataset.py) to generate the unified [`data/processed/dataset_manifest.csv`](file:///c:/Users/georg/OneDrive/Documents/Real-Time%20Crowd%20detection/real-time-usable-space-crowd-detection/data/processed/dataset_manifest.csv).
   * **Step 1.5**: Verify data integrity (confirm zero missing labels, zero broken image paths).
 * **Completion Criteria**: Manifest contains exactly 2,268 verified, paired rows with zero broken paths.
-* **Current Status**: **100% COMPLETED** ✅
+* **Current Status**: **100% COMPLETED** 
 
 ---
 
@@ -34,7 +34,7 @@
   * **Step 2.4**: Train for 10 epochs on ground truth and save checkpoint weights to [`models/usable_space_v1.pt`](file:///c:/Users/georg/OneDrive/Documents/Real-Time%20Crowd%20detection/real-time-usable-space-crowd-detection/models/usable_space_v1.pt).
   * **Step 2.5**: Run automated benchmark ([`evaluation/evaluate_space_models.py`](file:///c:/Users/georg/OneDrive/Documents/Real-Time%20Crowd%20detection/real-time-usable-space-crowd-detection/evaluation/evaluate_space_models.py)) comparing `SpaceSegmenterNet V1` vs. `SegFormer-B0 Baseline` on the held-out test set.
 * **Completion Criteria**: Custom model trained and verified with >95% IoU and >15 FPS on CPU.
-* **Current Status**: **100% COMPLETED** ✅ (Achieved **97.05% IoU**, **98.49% Dice**, **19.3 FPS** vs. SegFormer's 1.3 FPS).
+* **Current Status**: **100% COMPLETED**  (Achieved **97.05% IoU**, **98.49% Dice**, **19.3 FPS** vs. SegFormer's 1.3 FPS).
 
 ---
 
@@ -80,7 +80,7 @@
     * Directional turbulence (angular standard deviation)
   * **Step 5.4**: Measure and optimize runtime latency to guarantee motion analysis runs in $< 8\text{ ms}$ on CPU.
 * **Completion Criteria**: Optical flow outputs stable velocity and acceleration metrics on sample video streams without dropping pipeline frame rate.
-* **Current Status**: ⏳ **Pending Phase 4 completion**
+* **Current Status**:  **Pending Phase 4 completion**
 
 ---
 
@@ -116,7 +116,7 @@
     * CCTV RTSP IP stream (`--video rtsp://...`)
   * **Step 7.4**: Verify smooth real-time execution (>15 FPS) on laptop CPU.
 * **Completion Criteria**: The system launches with a single terminal command on any video/camera source and displays the complete real-time dashboard smoothly.
-* **Current Status**: ⏳ **Pending Phase 6 completion**
+* **Current Status**:  **Pending Phase 6 completion**
 
 ---
 
@@ -133,7 +133,7 @@
   * **Step 8.4**: Save visual figures (overlay screenshots, qualitative comparisons, confusion matrices).
   * **Step 8.5**: Assemble the final project report draft highlighting novelties and real-world applicability.
 * **Completion Criteria**: Complete, publication-grade evaluation tables and written documentation ready for submission.
-* **Current Status**: ⏳ **Pending Phase 7 completion**
+* **Current Status**:  **Pending Phase 7 completion**
 
 ---
 
