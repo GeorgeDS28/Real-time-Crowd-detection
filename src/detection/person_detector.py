@@ -71,14 +71,26 @@ class PersonDetector:
             return people_mask, "segments"
 
         # -------------------------------
-        # Otherwise use bounding boxes
+        # Otherwise use bounding boxes with ground-plane projection
         # -------------------------------
         if results.boxes is not None:
 
             for box in results.boxes.xyxy.cpu().numpy():
 
                 x1, y1, x2, y2 = map(int, box)
+                bw = max(x2 - x1, 1)
+                bh = max(y2 - y1, 1)
+                ar = bh / bw
 
-                people_mask[y1:y2, x1:x2] = True
+                # If it's a head box (aspect ratio ~1.0-1.5 or compact relative to frame),
+                # in CCTV perspective the person stands on the floor beneath their head.
+                # Project the standing body column down to the ground plane:
+                if ar < 1.6 and bh < height * 0.20:
+                    y_ground = min(height, y1 + int(bh * 4.5))
+                    x_left = max(0, x1 - int(bw * 0.2))
+                    x_right = min(width, x2 + int(bw * 0.2))
+                    people_mask[y1:y_ground, x_left:x_right] = True
+                else:
+                    people_mask[y1:y2, x1:x2] = True
 
         return people_mask, "boxes"

@@ -1,6 +1,3 @@
-"""
-Generate predicted usable-space masks for the evaluation dataset.
-"""
 
 from pathlib import Path
 import sys

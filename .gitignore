@@ -58,6 +58,10 @@ outputs/
 results/
 runs/
 evaluation/results/
+csrnet/checkpoints/
+csrnet/weights/
+csrnet/outputs/
+csrnet/data/
 
 # =========================
 # Temporary files
@@ -78,7 +82,10 @@ evaluation/results/
 .coverage
 htmlcov/
 
-*.pt
+# =========================
+# External/cloned repositories
+# =========================
+CROWD-COUNTING-USING-CSRNET/
 
 # =========================
 # Datasets and large media

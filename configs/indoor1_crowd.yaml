@@ -1,0 +1,8 @@
+# YOLO Crowd Dataset Configuration for Indoor1
+path: C:/Users/georg/OneDrive/Documents/Real-Time Crowd detection/real-time-usable-space-crowd-detection/datasets/Indoor1
+train: train.txt
+val: val.txt
+
+nc: 1
+names:
+  0: person

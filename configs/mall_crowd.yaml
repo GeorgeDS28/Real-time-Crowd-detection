@@ -1,0 +1,9 @@
+# YOLO Crowd Dataset Configuration for Mall Dataset (2,000 CCTV frames)
+path: C:/Users/georg/OneDrive/Documents/Real-Time Crowd detection/real-time-usable-space-crowd-detection/data/raw/Mall
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 1
+names:
+  0: person
